@@ -1,0 +1,26 @@
+BUILD LOG: fresh-clone build of the Lean project (lean/), 2026-11-28 13:22 UTC
+
+Clone: git clone of this repository at commit 3a3eab6 (the lean/ directory is identical in the release commit).
+Toolchain: leanprover/lean4:v4.33.1; Mathlib 0df444a360eaa60ab8c11dca51a86af692955474 (lake-manifest.json).
+Dependencies: NOT downloaded. lean/.lake/packages was an APFS copy-on-write copy of the .lake/packages directory
+of a local formal-conjectures checkout pinned to the same Mathlib revision (with its prebuilt Mathlib oleans),
+to avoid a second multi-GB Mathlib download. A normal build is: cd lean && lake exe cache get && lake build.
+Command: cd lean && lake build   (all 6 modules of the TaoCA library built from source)
+
+✔ [8706/8712] Built TaoCA.Defs (26s)
+✔ [8707/8712] Built TaoCA.Coefficient (27s)
+✔ [8708/8712] Built TaoCA.ArcExtension (27s)
+✔ [8709/8712] Built TaoCA.GraphPoly (5.1s)
+✔ [8710/8712] Built TaoCA.Main (5.2s)
+ℹ [8711/8712] Built Check (4.8s)
+info: Check.lean:76:0: 'TaoCheck.tao_theorem_1_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:77:0: 'OMA.S_mo_456166.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (8712 jobs).
+lake build rc=0 time=55s
+
+Command: cd lean && lake env lean TaoCircularArc.lean   (single-file version, not in the Lake library)
+rc=0 time=17s, no messages. With '#print axioms OMA.S_mo_456166.main' appended:
+'OMA.S_mo_456166.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Scan: no 'sorry', 'admit', 'native_decide' or 'axiom' declarations in lean/TaoCA, lean/Check.lean, lean/TaoCircularArc.lean
+(lean/Statement.lean.txt is the Left to Solve statement file and ends in 'by sorry' by design; it is not built).

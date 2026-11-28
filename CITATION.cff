@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "If you use this formalization, please cite it as below, and cite Tao's paper for the mathematics."
+title: "Circular-arc graphs are chromatic-choosable: a Lean 4 proof of Tao's Theorem 1.1"
+authors:
+  - family-names: Kao
+    given-names: Ming-Chih
+    affiliation: Stanford University
+type: software
+abstract: >-
+  A machine-checked proof, in Lean 4 with Mathlib, of Theorem 1.1 of R. Tao, "List colouring of circular-arc
+  graphs" (arXiv:2611.20947v1, 2026): every circular-arc graph G satisfies chi_L(G) = chi(G), which answers
+  MathOverflow question 456166 and proves the Prowse-Woodall conjecture. The mathematics is Tao's; this work is
+  only the formalization, the first one as far as we searched. Lean v4.33.1, Mathlib 0df444a; axioms propext,
+  Classical.choice, Quot.sound. The proof follows Tao's (coefficient formula, graph polynomial, Combinatorial
+  Nullstellensatz, arc extension), with the extended arcs encoded as strict fract-minimisers within colour classes.
+  Written by Claude Code agents and directed by the author, who is responsible for the work.
+version: 1.0.0
+date-released: 2026-11-28
+license: Apache-2.0
+repository-code: "https://github.com/koolkao/tao-circular-arc-lean"
+keywords: [Lean 4, Mathlib, formal proof, list colouring, choosability, circular-arc graphs, Combinatorial Nullstellensatz, MathOverflow]
+references:
+  - type: article
+    title: "List colouring of circular-arc graphs"
+    authors: [{family-names: Tao, given-names: R.}]
+    year: 2026
+    identifiers:
+      - {type: other, value: "arXiv:2611.20947"}
+  - type: generic
+    title: "Is the choosability/list chromatic number of a circular arc graph equal to its chromatic number? (MathOverflow question 456166)"
+    authors: [{name: CTVK}]
+    url: "https://mathoverflow.net/questions/456166"
