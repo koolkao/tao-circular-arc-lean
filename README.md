@@ -5,6 +5,8 @@ This repository has a machine-checked proof, in Lean 4 with Mathlib, of
 > **Theorem 1.1** (R. Tao, *List colouring of circular-arc graphs*, arXiv:2611.20947v1, 16 Nov 2026).
 > For every circular-arc graph `G`, `χ_L(G) = χ(G)`.
 
+(Circular-arc graphs here are finite, as in the paper.)
+
 This answers MathOverflow question [456166](https://mathoverflow.net/questions/456166), asked by
 CTVK in 2023: "Is the choosability/list chromatic number of a circular arc graph equal to its
 chromatic number?" Prowse and Woodall (Graphs Combin. 2003) proved the equality for powers of
@@ -16,7 +18,8 @@ we searched (GitHub code search, the Mathlib PR queue, LeanPool, formal-conjectu
 the Alon–Tarsi or Schauz coefficient method, of list colouring beyond definitions, or of
 circular-arc graphs.
 
-Status: version 1.0.0. The proof compiles on Lean v4.33.1 with Mathlib `0df444a` and uses only
+Status: version 1.0.2 (v1.0.2: `Check.lean` requires distinct arcs, as in the paper; README
+clarifications; the proof is unchanged). The proof compiles on Lean v4.33.1 with Mathlib `0df444a` and uses only
 the standard axioms `propext`, `Classical.choice` and `Quot.sound` (no `sorry`, no
 `native_decide`). See `BUILD-LOG.txt` for a fresh-clone build.
 
@@ -42,16 +45,21 @@ How the statement was translated:
   `Int.fract (x - a) ≤ ℓ`, that is, when `x` is reached from `a` by moving forward at most `ℓ`.
   A length `ℓ ≥ 1` gives the whole circle and `ℓ = 0` a single point. Every nonempty closed arc
   of `ℝ / ℤ` arises this way.
-- Distinct vertices are adjacent exactly when their arcs meet. Arcs may repeat. `V` is finite.
+- Distinct vertices are adjacent exactly when their arcs meet. `V` is finite.
+- Tao's graphs come from a *set* of arcs, so distinct vertices carry distinct arcs. `main` takes
+  an indexed family instead, in which two vertices may carry the same arc. This is slightly more
+  general: it adds instances and excludes none, so it implies Tao's statement.
 - `IsKChoosable` is the Erdős–Rubin–Taylor definition, the same as `SimpleGraph.IsKChoosable` in
   formal-conjectures. Every `k`-choosable graph is `k`-colourable, so `main` gives `χ_L = χ`.
 
 `lean/Check.lean` restates the theorem independently, from the paper's wording:
 - arcs are images of `[a, a + ℓ]` in `AddCircle (1 : ℝ)`;
+- distinct vertices carry distinct arcs (`Function.Injective`), as in the paper's set of arcs;
 - colourings are plain functions;
 - `χ_L` is the least `k` that works.
 
-It then proves `G.chromaticNumber = χ_L(G)` (in `ℕ∞`) from `main`.
+It then proves `G.chromaticNumber = χ_L(G)` (in `ℕ∞`) from `main`, dropping the injectivity
+hypothesis.
 
 ## The route of the Lean proof
 
@@ -86,7 +94,7 @@ The formalization differs from the paper in three ways:
 | `lean/TaoCA/GraphPoly.lean` | graph polynomial, its coefficient, Nullstellensatz step | 123 |
 | `lean/TaoCA/ArcExtension.lean` | extended arcs via strict `fract`-minimisers | 106 |
 | `lean/TaoCA/Main.lean` | minimal colouring, assembly, `OMA.S_mo_456166.main` | 107 |
-| `lean/Check.lean` | independent restatement `χ(G) = χ_L(G)` | 77 |
+| `lean/Check.lean` | independent restatement `χ(G) = χ_L(G)` | 84 |
 | `lean/TaoCircularArc.lean` | all of the above (except `Check`) in one file; not in the Lake library | 462 |
 | `lean/Statement.lean.txt` | the statement as a Left to Solve statement file (`by sorry`) | 48 |
 

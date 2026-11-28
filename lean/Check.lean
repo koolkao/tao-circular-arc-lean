@@ -4,11 +4,16 @@ import TaoCA.Main
 # Independent check of Tao's Theorem 1.1 (arXiv:2611.20947v1)
 
 Restated from the paper's text without the project's encodings: "For every circular-arc graph
-`G`, `χ(G) = χ_L(G)`." Here a circular-arc graph is the intersection graph of nonempty closed arcs
-of the circle `AddCircle (1 : ℝ)`, a closed arc being the image of a closed interval
-`[a, a + ℓ]` (`ℓ ≥ 0`) under the quotient map `ℝ → ℝ / ℤ`; `χ` is Mathlib's
-`SimpleGraph.chromaticNumber`; `χ_L` is the least `k` for which every `k`-list assignment has a
-proper list colouring (lists of naturals, colourings as plain functions).
+`G`, `χ(G) = χ_L(G)`." Here:
+* a circular-arc graph is the intersection graph of a finite SET of nonempty closed arcs of the
+  circle `AddCircle (1 : ℝ)`, so distinct vertices carry distinct arcs;
+* a closed arc is the image of a closed interval `[a, a + ℓ]` (`ℓ ≥ 0`) under `ℝ → ℝ / ℤ`;
+* `χ` is Mathlib's `SimpleGraph.chromaticNumber`;
+* `χ_L` is the least `k` for which every `k`-list assignment has a proper list colouring (lists of
+  naturals, colourings as plain functions).
+
+The project's `main` allows repeated arcs (an indexed family), which is slightly more general;
+the injectivity hypothesis is simply dropped when applying it.
 -/
 
 open SimpleGraph
@@ -19,8 +24,10 @@ namespace TaoCheck
 def closedArc (a ℓ : ℝ) : Set (AddCircle (1 : ℝ)) :=
   (QuotientAddGroup.mk : ℝ → AddCircle (1 : ℝ)) '' Set.Icc a (a + ℓ)
 
+/-- `G` is the intersection graph of a (finite) SET of nonempty closed arcs: distinct vertices
+carry distinct arcs, as in the paper. -/
 def IsCAGraph {V : Type*} (G : SimpleGraph V) : Prop :=
-  ∃ a ℓ : V → ℝ, (∀ v, 0 ≤ ℓ v) ∧
+  ∃ a ℓ : V → ℝ, (∀ v, 0 ≤ ℓ v) ∧ Function.Injective (fun v => closedArc (a v) (ℓ v)) ∧
     ∀ u v, u ≠ v → (G.Adj u v ↔ (closedArc (a u) (ℓ u) ∩ closedArc (a v) (ℓ v)).Nonempty)
 
 /-- `G` is `k`-choosable (plain functions as colourings). -/
@@ -47,7 +54,7 @@ theorem mem_closedArc_iff (a ℓ x : ℝ) (_hℓ : 0 ≤ ℓ) :
 
 theorem isCAGraph_iff {V : Type*} (G : SimpleGraph V) :
     IsCAGraph G → OMA.S_mo_456166.IsCircularArcGraph G := by
-  rintro ⟨a, ℓ, hℓ, h⟩
+  rintro ⟨a, ℓ, hℓ, -, h⟩
   refine ⟨a, ℓ, hℓ, fun u v huv => (h u v huv).trans ?_⟩
   constructor
   · rintro ⟨p, hu, hv⟩

@@ -14,7 +14,7 @@ abstract: >-
   Classical.choice, Quot.sound. The proof follows Tao's (coefficient formula, graph polynomial, Combinatorial
   Nullstellensatz, arc extension), with the extended arcs encoded as strict fract-minimisers within colour classes.
   Written by Claude Code agents and directed by the author, who is responsible for the work.
-version: 1.0.0
+version: 1.0.2
 date-released: 2026-11-28
 license: Apache-2.0
 repository-code: "https://github.com/koolkao/tao-circular-arc-lean"
