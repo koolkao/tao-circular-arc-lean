@@ -4,7 +4,7 @@ title: "Circular-arc graphs are chromatic-choosable: a Lean 4 proof of Tao's The
 authors:
   - family-names: Kao
     given-names: Ming-Chih
-    affiliation: Stanford University
+    orcid: "https://orcid.org/0000-0001-7274-9430"
 type: software
 abstract: >-
   A machine-checked proof, in Lean 4 with Mathlib, of Theorem 1.1 of R. Tao, "List colouring of circular-arc
